@@ -76,3 +76,62 @@ function (modal, character) {
   var name = character.name; // Character Name (all DB attributes are accessible)
 }
 ```
+
+###defaultPersonImg
+This image is used when no image is specified in the DB.
+
+###deadPersonImg
+This icon is displayed at the path marker when the person is dead.
+
+###cityDataSource
+GoT Map loads all the city data from this url. 
+The response must contain name, coordX, coordY, type and priority in JSON Format.
+```
+[{
+  "name":"King's Landing", 
+  "coordX":"-84.48536531890602",
+  "coordY":"45.805474068515245",
+  "type":"city",
+  "priority":2
+},...]
+``` 
+
+###realmDataSource
+GoT Map loads all the realm/region data from this url. 
+The response must contain name, color, path in JSON Format.
+```
+[{
+  "name":"The Lands of Always Winter", 
+  "color":"#FFF",
+  "path":[[84.99013259851141,-98.69138835608068], ... ]
+},..]
+``` 
+
+###pathDataSource
+GoT Map loads all the paths data from this url. The resource must be able to handle POST request filtering for character names.
+The response must contain from, to, alive, path in JSON Format and must be ordered by from.
+```
+[{
+  "from":1,
+  "to":2,
+  "path":[[78.60937753613514, -105.31330572428169, "Winterfell"],
+          [78.87133549569842, -104.35496490808343, "Holdfast"],
+          [78.60937753613514, -105.31330572428169, "Winterfell"]],
+  "alive":true
+},...]
+```
+
+###episodeDataSource
+GoT Map loads all the episode data from this url.
+The response must contain name, season, totalNr, nr in JSON Format.
+```
+[{
+  "name":"The Kingsroad",
+  "nr":"2",
+  "season":"1",
+  "totalNr":2,
+},...]
+```
+
+###characterDataSource
+GoT Map loads all the character data from this url.

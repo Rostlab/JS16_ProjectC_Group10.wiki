@@ -135,11 +135,18 @@ mymap.hideAllCharacters()
 
 # Refresh map display
 ##Updates the map
-(by updating **paths**, characters, realms):
+Invoked by nearly every character function and timeline slider.
 
 ```javascript
-mymap.updateMap([array] range)
+> mymap.updateMap([1,10]);
+< Shows information about the first season on the map.
 ```
+
+##episodeRange
+Array indicating the episode range which should be displayed. The first episode is #1
+
+When episodeRange isn't passed, the current range is used.
+
 # Realms
 ##Show realms
 

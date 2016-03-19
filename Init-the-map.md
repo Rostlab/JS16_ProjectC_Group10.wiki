@@ -19,24 +19,24 @@ These are used overwrite the default map behavior:
 ### Default Behavior
 ```
 var defaultOptions = {
-		'filter':false,
-		'timeline':false,
-		'characterBox':false,
-		'cityDetails':function(a,b) {internalHelpers.loadWikiPage(a,b);},
-		'characterDetails':function(a,b) {internalHelpers.loadWikiPage(a,b);},
-		'defaultPersonImg':'img/persons/dummy.jpg',
-		'deadPersonImg':'img/persons/skull.png',
-		'cityDataSource':'https://got-api.bruck.me/api/cities',
-		'realmDataSource':'https://got-api.bruck.me/api/realms',
-		'pathDataSource':'https://got-api.bruck.me/api/paths',
-		'episodeDataSource':'https://got-api.bruck.me/api/episodes/',
-		'characterDataSource':'https://got-api.bruck.me/api/characters/',
-		'bgTiles':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/bg/{z}/y{y}x{x}.png',
-		'labelTiles':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/labels/{z}/y{y}x{x}.png',
-		'errorTile':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/blank.png',
-		'characterColors':['#F44336', '#2196F3', '#4CAF50', '#212121', '#7C4DFF', '#F8BBD0', '#FBC02D', '#795548', 
+	'filter':false,
+	'timeline':false,
+	'characterBox':false,
+	'cityDetails':function(a,b) {internalHelpers.loadWikiPage(a,b);},
+	'characterDetails':function(a,b) {internalHelpers.loadWikiPage(a,b);},
+	'defaultPersonImg':'img/persons/dummy.jpg',
+	'deadPersonImg':'img/persons/skull.png',
+	'cityDataSource':'https://got-api.bruck.me/api/cities',
+	'realmDataSource':'https://got-api.bruck.me/api/realms',
+	'pathDataSource':'https://got-api.bruck.me/api/paths',
+	'episodeDataSource':'https://got-api.bruck.me/api/episodes/',
+	'characterDataSource':'https://got-api.bruck.me/api/characters/',
+	'bgTiles':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/bg/{z}/y{y}x{x}.png',
+	'labelTiles':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/labels/{z}/y{y}x{x}.png',
+	'errorTile':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/blank.png',
+	'characterColors':['#F44336', '#2196F3', '#4CAF50', '#212121', '#7C4DFF', '#F8BBD0', '#FBC02D', '#795548', 
 		'#00796B', '#536DFE', '#FFFFFF', '#FF5722']
-	};
+};
 ```
 ### filter
 A string like `#filter` which is used to find the element using jQuery or a DOM node to use as input element. The specified element should be a `<input />`
@@ -123,7 +123,7 @@ The response must contain from, to, alive, path in JSON Format and must be order
 
 ###episodeDataSource
 GoT Map loads all the episode data from this url.
-The response must contain name, season, totalNr, nr in JSON Format.
+The response must contain name, season, totalNr and nr in JSON Format.
 ```
 [{
   "name":"The Kingsroad",
@@ -135,3 +135,24 @@ The response must contain name, season, totalNr, nr in JSON Format.
 
 ###characterDataSource
 GoT Map loads all the character data from this url.
+The response must contain name in JSON Format. Additionally alias, imageLink, hasPath and house is processed.
+```
+[{
+  "name":"Jon Snow",
+  "imageLink":"/images/thumb/6/65/Jon_Snow_by_AniaEm.jpg/300px-Jon_Snow_by_AniaEm.jpg",
+  "title":"Lord Commander of the Night's Watch",
+  "house":"House Stark",
+},...]
+```
+
+###bgTiles
+This url is passed to leaflet and used to fetch the basemap tiles. 
+
+###labelTiles
+This url is passed to leaflet and used to fetch the label tiles. 
+
+###errorTile
+This url is passed to leaflet and shown in case a tile isn't accessible.
+
+###characterColors
+These colors are used for markers and paths. After more than `characterColors.count` characters were added, Got Map starts over with the first.

@@ -27,58 +27,108 @@ mymap.hideModal()
 
 # Characters
 ##Search for a character
+Returns character objects which matches the given string 
 ```javascript
-mymap.searchCharacter(name)
+mymap.searchCharacter(searchString)
 ```
+###searchString
+This is used to search through the character DB. At the moment, only name is searched. 
+
+###maxResults
+This is the maximum amount of returned characters.
 
 ##Add a character
 
-You have to pass the character information given by searchCharacter. This adds the character to the list and displays the information on the map. Also focusOnCharacter is performed. The ID of the new character is returned.
+This adds the character to the list and displays the information on the map. Also focusOnCharacter is performed. The ID of the new character is returned.
 
 ```javascript
 mymap.addCharacter(character)
 ```
 
+###character
+The character information returned by searchCharacter. 
+
 
 ##Zoom in on character
+
+Zooms in on the selected character. Sets the zoom level and bounds to show all the assigned information.
 
 ```javascript
 mymap.focusOnCharacter(id)
 ```
 
+###id
+
+Id of the character (usually the name). When the id isn't found, no action is performed. 
+
 ##Remove a character
 
-This function removes the character from the list and all pins from the map. The id is returned by addCharacter. 
+This function removes the character from the list and all pins from the map. 
 
 ```javascript
 mymap.removeCharacter(id)
 ```
 
+###id
+
+Id of the character (usually the name). When the id isn't found, no action is performed.
+
 ##Show a character
+
+Shows the character in the list and information on the map.
 
 ```javascript
 mymap.showCharacter(id)
 ```
+
+###id
+
+Id of the character (usually the name). When the id isn't found, no action is performed. 
+
 ##Hide a character
+
+Hide the character in the sidebar and all associated map information.
 
 ```javascript
 mymap.hideCharacter(id)
 ```
+
+###id
+
+Id of the character (usually the name). When the id isn't found, no action is performed. 
+
+
 ##Toggle a character
+Invokes showCharacter or hideCharacter depending on the characters state.
+
 ```javascript
 mymap.toggleCharacter(id)
 ```
+
+###id
+
+Id of the character (usually the name). When the id isn't found, no action is performed. 
+
 ##Remove all characters
+
+Loops through all characters and invokes removeCharacter
+
 ```javascript
 mymap.removeAllCharacters()
 ```
 
 ##Show all Characters
+
+Loops through all characters and invokes showCharacter
+
 ```javascript
 mymap.showAllCharacters()
 ```
 
 ##Hide all Characters
+
+Loops through all characters and invokes hideCharacter
+
 ```javascript
 mymap.hideAllCharacters()
 ```
@@ -92,18 +142,34 @@ mymap.updateMap([array] range)
 ```
 # Realms
 ##Show realms
+
+Shows the realms of Westeros, Easteros and Southeryous. Like a political map.
+
 ```javascript
-mymap.showRealms([bool] color)
+mymap.showRealms(color)
 ```
+### Color
+Depending on this Boolean argument, the realms are colored or just border lines.
+
 ##Hide realms
+
+Hides all the displayed realms. No matter whether they are colored or not
+
 ```javascript
 mymap.hideRealms()
 ```
 ##Toggle realms
+Rotates through all realm modes:
+ - No Realms Shown
+ - Colored Realms shown
+ - Border Lines shown
+
 ```javascript
 mymap.toggleRealms()
 ```
 # Credits:
+Displays Information about us :+1: 
+
 ```javascript
 > mymap.getCredits()
 < "GoT Map by Maximilian Bandle, Alexander Beischl und Tobias Piffrader"

@@ -1,7 +1,4 @@
-# Map API
-Konstruktor([htmlEl] mapEl, [object] options)
-
-## Modal
+# Modal
 Show the modal:
 ```javascript
 showModal([callback] function, [object] information, [string] cssclass)
@@ -10,7 +7,7 @@ Hide the modal:
 ```javascript
 hideModal()
 ```
-## Characters in the map
+# Characters
 Add a character:
 ```javascript
 addCharacter([object] character)
@@ -40,12 +37,12 @@ Zoom in on character:
 focusOnCharacters()
 ```
 
-## Paths
+# Refresh map display
 Updates the map (by updating **paths**, characters, realms):
 ```javascript
 updateMap([array] range)
 ```
-## Realms
+# Realms
 Show realms:
 ```javascript
 showRealms([bool] color, [double] opacity)

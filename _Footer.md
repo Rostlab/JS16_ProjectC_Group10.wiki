@@ -1,1 +1,1 @@
-Maximilian Bandle, Tobias Piffrader and Alexander Beischl
+GoT Map by Maximilian Bandle, Tobias Piffrader and Alexander Beischl

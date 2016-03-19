@@ -4,7 +4,7 @@
 var mymap = gotmap([string] mapContainer, [object] options);
 ```
 
-mapContainer either is a string like ´´´#map´´´ or a DOM node to insert the map.
+mapContainer either is a string like `#map` or a DOM node to insert the map.
 
 # Options
 

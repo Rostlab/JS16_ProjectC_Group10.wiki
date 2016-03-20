@@ -7,7 +7,7 @@ Initiates a map to a DOM element with the `id="map"` and the timeline into anoth
 #Constructor
 
 ```
-var mymap = gotmap(mapContainer, options);
+var mymap = new gotmap(mapContainer, options);
 ```
 
 ##mapContainer

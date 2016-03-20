@@ -1,6 +1,6 @@
 #Example
 ```
-var mymap = gotmap("#map", {timeline:"#timeline"});
+var mymap = new gotmap("#map", {timeline:"#timeline"});
 ```
 Initiates a map to a DOM element with the `id="map"` and the timeline into another DOM Element.
 

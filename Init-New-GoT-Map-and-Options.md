@@ -35,7 +35,8 @@ var defaultOptions = {
 	'labelTiles':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/labels/{z}/y{y}x{x}.png',
 	'errorTile':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/blank.png',
 	'characterColors':['#F44336', '#2196F3', '#4CAF50', '#212121', '#7C4DFF', '#F8BBD0', '#FBC02D', '#795548', 
-		'#00796B', '#536DFE', '#FFFFFF', '#FF5722']
+		'#00796B', '#536DFE', '#FFFFFF', '#FF5722'],
+	'episodesRange': [1,2]
 };
 ```
 ### filter
@@ -59,6 +60,11 @@ GotMap automatically adds the class `gotmap-character`:
 
 ###cityDetails
 You can provide a callback function which is invoked when clicking on a city
+
+###episodesRange
+An array with the bounds of the displayed episodes:
+First element: first displayed episode
+Second element: last displayed episode
 
 ```
 function (modal, city) {

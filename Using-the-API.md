@@ -32,7 +32,7 @@ Returns character objects which matches the given string
 mymap.searchCharacter(searchString)
 ```
 ###searchString
-This is used to search through the character DB. At the moment, only name is searched. 
+This is used to search through the character DB. At the moment, only name is searched and it has to be written in lowercase. 
 
 ###maxResults
 This is the maximum amount of returned characters.
@@ -42,7 +42,7 @@ This is the maximum amount of returned characters.
 This adds the character to the list and displays the information on the map. Also focusOnCharacter is performed. The ID of the new character is returned.
 
 ```javascript
-mymap.addCharacter(character)
+mymap.addCharacter(character[0])
 ```
 
 ###character

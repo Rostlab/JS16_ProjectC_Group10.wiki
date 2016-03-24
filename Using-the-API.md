@@ -29,7 +29,7 @@ mymap.hideModal()
 ##Search for a character
 Returns character objects which matches the given string 
 ```javascript
-mymap.searchCharacter(searchString)
+mymap.searchCharacter(searchString.toLowerCase())
 ```
 ###searchString
 This is used to search through the character DB. At the moment, only name is searched and it has to be written in lowercase. 

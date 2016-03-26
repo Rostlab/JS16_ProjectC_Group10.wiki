@@ -18,27 +18,33 @@ These are used overwrite the default map behavior:
 
 ### Default Behavior
 ```
+
 var defaultOptions = {
+	'apiLocation':'http://api.got.show',
 	'filter':false,
 	'timeline':false,
 	'characterBox':false,
-	'cityDetails':function(a,b) {internalHelpers.loadWikiPage(a,b);},
-	'characterDetails':function(a,b) {internalHelpers.loadWikiPage(a,b);},
-	'defaultPersonImg':'img/persons/dummy.jpg',
-	'deadPersonImg':'img/persons/skull.png',
-	'cityDataSource':'https://got-api.bruck.me/api/cities',
-	'realmDataSource':'https://got-api.bruck.me/api/realms',
-	'pathDataSource':'https://got-api.bruck.me/api/paths',
-	'episodeDataSource':'https://got-api.bruck.me/api/episodes/',
-	'characterDataSource':'https://got-api.bruck.me/api/characters/',
-	'bgTiles':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/bg/{z}/y{y}x{x}.png',
-	'labelTiles':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/labels/{z}/y{y}x{x}.png',
-	'errorTile':'https://raw.githubusercontent.com/Rostlab/JS16_ProjectC_Group10/develop/tiles/blank.png',
-	'characterColors':['#F44336', '#2196F3', '#4CAF50', '#212121', '#7C4DFF', '#F8BBD0', '#FBC02D', '#795548', 
-		'#00796B', '#536DFE', '#FFFFFF', '#FF5722'],
+	'cityDetails':function(modal, city) {...},
+	'characterDetails':function(modal, character) {...},
+	'defaultPersonImg':'http://map.got.show/mockup/img/persons/dummy.jpg',
+	'deadPersonImg':'http://map.got.show/mockup/img/persons/skull.png',
+	'personImageBaseUrl':'http://images.got.show',
+	'cityDataSource':'/cities',
+	'realmDataSource':'/regions',
+	'pathDataSource':'/characters/paths',
+	'episodeDataSource':'/episodes',
+	'characterDataSource':'/characters',
+	'pinDataSource':'/characters/locations',
+	'bgTiles':'http://tiles.got.show/bg/{z}/y{y}x{x}.png',
+	'labelTiles':'http://tiles.got.show/labels/{z}/y{y}x{x}.png',
+	'errorTile':'http://tiles.got.show/blank.png',
+	'characterColors':['#F44336', '#2196F3', ... , '#FF5722'],
 	'episodesRange': [1,2]
 };
 ```
+###apiLocation
+This is the base URL for the API Location. All other options containing source like realmDataSource or pinDataSource will be prepended with this URL.
+
 ### filter
 A string like `#filter` which is used to find the element using jQuery or a DOM node to use as input element. The specified element should be a `<input />`
 
@@ -90,7 +96,7 @@ This image is used when no image is specified in the DB.
 This icon is displayed at the path marker when the person is dead.
 
 ###cityDataSource
-GoT Map loads all the city data from this url. 
+GoT Map loads all the city data from this url (apiLocation is prepended).
 The response must contain name, coordX, coordY, type and priority in JSON Format.
 ```
 [{
@@ -103,7 +109,7 @@ The response must contain name, coordX, coordY, type and priority in JSON Format
 ``` 
 
 ###realmDataSource
-GoT Map loads all the realm/region data from this url. 
+GoT Map loads all the realm/region data from this url (apiLocation is prepended). 
 The response must contain name, color, path in JSON Format.
 ```
 [{
@@ -114,7 +120,7 @@ The response must contain name, color, path in JSON Format.
 ``` 
 
 ###pathDataSource
-GoT Map loads all the paths data from this url. The resource must be able to handle POST request filtering for character names.
+GoT Map loads all the paths data from this url (apiLocation is prepended). The resource must be able to handle GET request filtering for character names.
 The response must contain from, to, alive, path in JSON Format and must be ordered by from.
 ```
 [{
@@ -128,7 +134,7 @@ The response must contain from, to, alive, path in JSON Format and must be order
 ```
 
 ###episodeDataSource
-GoT Map loads all the episode data from this url.
+GoT Map loads all the episode data from this url (apiLocation is prepended).
 The response must contain name, season, totalNr and nr in JSON Format.
 ```
 [{
@@ -140,7 +146,7 @@ The response must contain name, season, totalNr and nr in JSON Format.
 ```
 
 ###characterDataSource
-GoT Map loads all the character data from this url.
+GoT Map loads all the character data from this url (apiLocation is prepended).
 The response must contain name in JSON Format. Additionally alias, imageLink, hasPath and house is processed.
 ```
 [{
@@ -148,8 +154,12 @@ The response must contain name in JSON Format. Additionally alias, imageLink, ha
   "imageLink":"/images/thumb/6/65/Jon_Snow_by_AniaEm.jpg/300px-Jon_Snow_by_AniaEm.jpg",
   "title":"Lord Commander of the Night's Watch",
   "house":"House Stark",
+  "hasPath":true
 },...]
 ```
+
+###pinDataSource
+GoT Map loads all the character pins from this url (apiLocation is prepended) when no path is present.
 
 ###bgTiles
 This url is passed to leaflet and used to fetch the basemap tiles. 

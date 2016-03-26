@@ -174,6 +174,13 @@ Rotates through all realm modes:
 ```javascript
 mymap.toggleRealms()
 ```
+
+#Internals
+Get the leaflet map to directly work on it.
+```javascript
+mymap.getMap();
+```
+
 # Credits:
 Displays Information about us :+1: 
 
